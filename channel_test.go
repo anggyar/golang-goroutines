@@ -59,3 +59,27 @@ func TestInOutChannel(t *testing.T) {
 
 	time.Sleep(5 * time.Second)
 }
+
+func TestBufferedChannel(t *testing.T) {
+	channel := make(chan string, 3)
+	defer close(channel)
+
+	go func() {
+		channel <- "Anggyar"
+		channel <- "Muhamad"
+		channel <- "Yahya"
+	}()
+
+	go func() {
+		fmt.Println(len(channel))
+		fmt.Println(cap(channel))
+
+		fmt.Println(<-channel)
+		fmt.Println(<-channel)
+		fmt.Println(<-channel)
+
+	}()
+
+	time.Sleep(3 * time.Second)
+	fmt.Println("Selesai")
+}
